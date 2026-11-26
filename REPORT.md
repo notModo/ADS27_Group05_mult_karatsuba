@@ -13,3 +13,8 @@ with Yu Ofman. An english version was provided the following year.
 ## Why was the algorithm needed
 
 ## Speed and limits
+
+### Sources used
+
+[Wikipedia on karatsuba](https://en.wikipedia.org/wiki/Karatsuba_algorithm)  
+[Original paper translated in english](KaratsubaOfman.pdf)

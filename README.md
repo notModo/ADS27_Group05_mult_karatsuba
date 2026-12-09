@@ -2,10 +2,6 @@
 
 INSERT HERE HISTORY
 
-### How to install
+## How to install
 
 Add instructions to cmake
-
-#### Considerations
-
-#### Considerations

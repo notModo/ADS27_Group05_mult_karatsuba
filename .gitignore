@@ -1,3 +1,6 @@
 a.out 
 build/
 .DS_Store
+karatsuba.dSYM/
+*.o
+multiplicationTest.cpp

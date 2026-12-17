@@ -30,6 +30,10 @@ int main() {
   ofstream out("benchmarks.txt");  //write to output 
   out << "seed: " << seed << "\n"; //displaying the seed allows you to run the same test again 
   out << "cutoff: " << greatest_cutoff << "\n\n"; // karatsuba fails and goes back to standard multiply
+  out <<  "Legend:\n- na -> size of random number a in limbs \n- nb -> size of random number b in limbs\n- *_time -> time taken by the algorithm\n- *_ops -> operations performed\n";
+  out << "- depth -> deepest level of recursion\n- allocs -> how many time memory was allocated by karatsuba\n- match -> if both algorithms produced the same result\n";
+  out << "\nNote that the size of the numbers is being displayed rather than the number\nitself as those numbers can have a lot of digits.\n";
+  out << "You can multiply na by 64 to get the number of bits. The actual value is also not printed as\nthe algorithm depends on the size rather than the number size\n\n\n";
   // out <<  "na\tnb\tbasic_time\tkara_time\tbasic_ops\tkara_ops\tdepth\tallocs\tmatch\n";
 
   out << left 
@@ -53,8 +57,8 @@ int main() {
 
   int bad = 0;
   for (int t = 0; t < 30; ++t) {
-    size_t na = 1 + rng() % 2000;        // random sizes from 1 to 2000
-    size_t nb = 1 + rng() % 2000;
+    size_t na = 1 + rng() % 2000;        // random sizes from 1 to 2000 for first numner 
+    size_t nb = 1 + rng() % 2000;         
     LimbBuffer a = makeRandom(na, rng);
     LimbBuffer b = makeRandom(nb, rng);
 

@@ -112,6 +112,85 @@ operations and recursive calls required by the algorithm.
 For this reason, practical implementations often use a hybrid approach, switching
 to traditional multiplication when the input size falls below a certain threshold.
 
+## A pseudo code translation
+
+What we said above can also be represented by the following pseudo code.
+
+```c++
+LimbBuffer multiply (LimbBuffer& A, LimbBuffer& B){
+  if(A.length == 0 || B.length == 0) return LimbBuffer{}; // empty LimbBuffer
+  size_t greatest = max(A.length, B.length);
+  
+  split = greatest/2;
+   
+  LimbBuffer A_high = A from position split to the end;
+  LimbBUffer B_high = B from position split to the end;
+  LimbBuffer A_low = A from 0 to to position split;
+  LimbBUffer B_low = B from 0 to position split;
+  
+
+ // sums 
+ LimbBuffer sum_A = A_high + A_low;
+ LimbBuffer sum_B = B_high + B_low;
+
+  // multiplications 
+
+ LimbBuffer high_multiplication = multiply(A_high, B_high);
+ LimbBuffer low_multiplication = multiply(A_low, B_low);
+ sum_multiplication = multiply(sum_A, sum_B);
+ 
+
+ // middle term 
+  LimbBuffer mid = sum_multiplication - high_multiplication - low_multiplication;
+
+  // result 
+  LimbBuffer result(a.length + b.length);
+  
+  
+  add low_multiplication in result at position 0;
+  add mid in result at position split;
+  add high_multiplication in result at position 2 * split;
+
+ result = removeLeadingZeros(result);
+
+return result;
+}
+```
+
+### A look at some results
+
+As stated above, karatsuba fails to win the competition against a normal
+multiplication algorithm when the input **size** is too small.  
+To further prove our point, we pasted down here some results obtained during
+our benchmarks.  
+Note that:  
+
+- na = size of random number a in limbs
+- nb = size of random number b in limbs  
+
+And that time is expressed in microseconds
+
+Where basic multiplication wins:
+
+|na|nb|basic_time|kara_time|
+|--|--|----------|---------|
+|129|78|138.416|209.25|
+|50|285|240.5|643.375|
+|53|1856|1323.17|2108.38|
+
+Where Karatsuba algorithm wins:
+
+|na|nb|basic_time|kara_time|
+|--|--|----------|---------|
+|1435|1821|34230.8|12823.6|
+|1102|1192|17367.2|7459.38|
+|1684|1556|34806.9|12174.4|
+|1815|1822|43929.4|14058.6|
+
+Of course these results are not many, but including every run we took would
+take up too much space. That's why we developed the `bench.cpp`, a main file
+that returns the result of the two different algorithms with random sizes.
+
 ### Sources used
 
 [Wikipedia on karatsuba](https://en.wikipedia.org/wiki/Karatsuba_algorithm)  

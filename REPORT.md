@@ -120,6 +120,9 @@ What we said above can also be represented by the following pseudo code.
 LimbBuffer multiply (LimbBuffer& A, LimbBuffer& B){
   if(A.length == 0 || B.length == 0) return LimbBuffer{}; // empty LimbBuffer
   size_t greatest = max(A.length, B.length);
+  if(greatest <=1 ){
+  return basicMultiply(A, B); --this performs basic multiplication
+  }
   
   split = greatest/2;
    

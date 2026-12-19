@@ -1,4 +1,4 @@
-# History
+<img width="835" height="285" alt="image" src="https://github.com/user-attachments/assets/993c894d-ef90-4393-9a8f-524409b270dd" /># History
 
 The history of the Karatsuba algorithm does not start with Karatsuba himself.
 Back in 1960, Soviet mathematician Andrey Kolmogorov held a seminar at Moscow
@@ -121,15 +121,19 @@ LimbBuffer multiply (LimbBuffer& A, LimbBuffer& B){
   if(A.length == 0 || B.length == 0) return LimbBuffer{}; // empty LimbBuffer
   size_t greatest = max(A.length, B.length);
   if(greatest <=1 ){
-  return basicMultiply(A, B); --this performs basic multiplication
+  return basicMultiply(A, B); //this performs basic multiplication
   }
   
   split = greatest/2;
+  // Safe splitting using half-open intervals
+    size_t i = min(split, A.length);
+    size_t j = min(split, B.length);
    
-  LimbBuffer A_high = A from position split to the end;
-  LimbBUffer B_high = B from position split to the end;
-  LimbBuffer A_low = A from 0 to to position split;
-  LimbBUffer B_low = B from 0 to position split;
+  LimbBuffer A_high =  A[i : A.length]; // A from position split to the end;
+  LimbBUffer B_high = B[j : B.length]; // B from position split to the end;
+  LimbBuffer A_low =  A[0 : i]; // A from 0 to to position split;
+  LimbBUffer B_low = B[0 : j]; // B from 0 to position split;
+  
   
 
  // sums 

@@ -1,4 +1,4 @@
-<img width="835" height="285" alt="image" src="https://github.com/user-attachments/assets/993c894d-ef90-4393-9a8f-524409b270dd" /># History
+# History
 
 The history of the Karatsuba algorithm does not start with Karatsuba himself.
 Back in 1960, Soviet mathematician Andrey Kolmogorov held a seminar at Moscow

@@ -124,15 +124,15 @@ LimbBuffer multiply (LimbBuffer& A, LimbBuffer& B){
   return basicMultiply(A, B); //this performs basic multiplication
   }
   
-  split = greatest/2;
+  size_t split = greatest/2;
   // Safe splitting using half-open intervals
     size_t i = min(split, A.length);
     size_t j = min(split, B.length);
    
   LimbBuffer A_high =  A[i : A.length]; // A from position split to the end;
-  LimbBUffer B_high = B[j : B.length]; // B from position split to the end;
+  LimbBuffer B_high = B[j : B.length]; // B from position split to the end;
   LimbBuffer A_low =  A[0 : i]; // A from 0 to to position split;
-  LimbBUffer B_low = B[0 : j]; // B from 0 to position split;
+  LimbBuffer B_low = B[0 : j]; // B from 0 to position split;
   
   
 
@@ -144,14 +144,14 @@ LimbBuffer multiply (LimbBuffer& A, LimbBuffer& B){
 
  LimbBuffer high_multiplication = multiply(A_high, B_high);
  LimbBuffer low_multiplication = multiply(A_low, B_low);
- sum_multiplication = multiply(sum_A, sum_B);
+ LimbBuffer sum_multiplication = multiply(sum_A, sum_B);
  
 
  // middle term 
   LimbBuffer mid = sum_multiplication - high_multiplication - low_multiplication;
 
   // result 
-  LimbBuffer result(a.length + b.length);
+  LimbBuffer result(A.length + B.length,0); //the zero included is to initialize the variable to zero
   
   
   add low_multiplication in result at position 0;
